@@ -1,0 +1,23 @@
+name: Builder CI
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  java-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Core regression checks
+        run: bash scripts/verify-core.sh
+      - name: Build and integration tests (mock GitHub and AI)
+        run: mvn --batch-mode clean verify

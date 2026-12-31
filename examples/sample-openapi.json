@@ -1,0 +1,325 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Customer Service API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/customers": {
+            "get": {
+                "operationId": "com_example_customer_CustomerController_list_get_806d66d1",
+                "summary": "List",
+                "tags": [
+                    "CustomerController"
+                ],
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 20
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "x-response-source": "signature default",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CustomerResponse"
+                                    }
+                                },
+                                "example": [
+                                    {
+                                        "email": "example",
+                                        "id": 1,
+                                        "lastUpdated": "2025-01-01T00:00:00Z",
+                                        "name": "example",
+                                        "status": "ACTIVE"
+                                    }
+                                ],
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "com_example_customer_CustomerController_create_post_806d66d1",
+                "summary": "Create",
+                "tags": [
+                    "CustomerController"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CustomerRequest"
+                            },
+                            "example": {
+                                "email": "user@example.test",
+                                "name": "example",
+                                "phone_number": "example",
+                                "status": "ACTIVE",
+                                "tags": [
+                                    "example"
+                                ]
+                            },
+                            "x-example-source": "synthetic schema-derived draft"
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "x-response-source": "@ResponseStatus",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerResponse"
+                                },
+                                "example": {
+                                    "email": "example",
+                                    "id": 1,
+                                    "lastUpdated": "2025-01-01T00:00:00Z",
+                                    "name": "example",
+                                    "status": "ACTIVE"
+                                },
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/customers/{id}": {
+            "delete": {
+                "operationId": "com_example_customer_CustomerController_delete_delete_317704e5",
+                "summary": "Delete",
+                "tags": [
+                    "CustomerController"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content",
+                        "x-response-source": "@ResponseStatus"
+                    }
+                }
+            },
+            "get": {
+                "operationId": "com_example_customer_CustomerController_get_get_317704e5",
+                "summary": "Get",
+                "tags": [
+                    "CustomerController"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "x-response-source": "signature default",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerResponse"
+                                },
+                                "example": {
+                                    "email": "example",
+                                    "id": 1,
+                                    "lastUpdated": "2025-01-01T00:00:00Z",
+                                    "name": "example",
+                                    "status": "ACTIVE"
+                                },
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "com_example_customer_CustomerController_update_put_317704e5",
+                "summary": "Update",
+                "tags": [
+                    "CustomerController"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "X-Request-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CustomerRequest"
+                            },
+                            "example": {
+                                "email": "user@example.test",
+                                "name": "example",
+                                "phone_number": "example",
+                                "status": "ACTIVE",
+                                "tags": [
+                                    "example"
+                                ]
+                            },
+                            "x-example-source": "synthetic schema-derived draft"
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": "Response status requires review",
+                        "x-response-source": "unresolved return",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerResponse"
+                                },
+                                "example": {
+                                    "email": "example",
+                                    "id": 1,
+                                    "lastUpdated": "2025-01-01T00:00:00Z",
+                                    "name": "example",
+                                    "status": "ACTIVE"
+                                },
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "CustomerRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "minLength": 1,
+                        "format": "email"
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "phone_number": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/CustomerStatus"
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "email",
+                    "name",
+                    "status"
+                ]
+            },
+            "CustomerResponse": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "lastUpdated": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/CustomerStatus"
+                    }
+                }
+            },
+            "CustomerStatus": {
+                "type": "string",
+                "enum": [
+                    "ACTIVE",
+                    "INACTIVE",
+                    "PENDING"
+                ]
+            }
+        }
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8080"
+        }
+    ]
+}

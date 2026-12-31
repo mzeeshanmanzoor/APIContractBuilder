@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${BUILDER_DB_URL:jdbc:postgresql://localhost:5432/api_contract_builder}
+    username: ${BUILDER_DB_USERNAME:contract_builder}
+    password: ${BUILDER_DB_PASSWORD}

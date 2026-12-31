@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Contract Builder</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="header-content"><div class="brand"><div class="logo" aria-hidden="true">{ }</div><div><h1>API Contract Builder</h1><p>Spring Boot · Local &amp; GitHub</p></div></div><a class="quiet" href="/swagger-ui/index.html" target="_blank" rel="noopener">Builder API docs ↗</a></div></header>
+<main>
+<section class="intro"><h2>Generate and maintain API contracts</h2><p>Scan a local directory or a GitHub branch without running the target application. Review generated OpenAPI contracts and revision changes.</p></section>
+<div class="workspace">
+<section class="panel scan-panel">
+  <h3>Scan a project</h3>
+  <form id="scan-form">
+    <fieldset class="source-choice">
+      <legend>Source</legend>
+      <div class="source-options">
+        <label><input type="radio" name="source-type" value="LOCAL" checked> Local repo / directory</label>
+        <label><input type="radio" name="source-type" value="GITHUB" id="source-github"> GitHub repository</label>
+      </div>
+    </fieldset>
+    <div id="local-source">
+      <label for="path">Local project directory <span>*</span></label>
+      <div class="path-row"><input id="path" required placeholder="C:\Projects\my-spring-boot-app" autocomplete="off"><button class="secondary" id="browse-folder" type="button">Browse folder…</button></div>
+      <div id="browse-status" role="status" aria-live="polite"></div>
+      <button class="text-button" type="button" id="sample">Use included sample project</button>
+      <button class="text-button" type="button" id="advanced-sample">Try advanced sample</button>
+    </div>
+    <div id="github-source" hidden>
+      <label for="repo">GitHub repository <span>*</span></label>
+      <input id="repo" placeholder="owner/repository or https://github.com/owner/repository" disabled autocomplete="off">
+      <button class="secondary small branch-button" type="button" id="load-branches" disabled>Load branches</button>
+      <p id="github-auth-hint" class="hint">Public repositories need no token. Private repositories use a server-side read-only credential.</p>
+      <label for="branch">Branch</label><input id="branch" list="branch-options" placeholder="Default branch (leave blank)" disabled autocomplete="off">
+      <datalist id="branch-options"></datalist>
+      <p id="branch-hint" class="hint">Select a loaded branch or enter its exact name.</p>
+      <label for="module-path">Repository subdirectory (optional)</label>
+      <input id="module-path" placeholder="e.g. services/customer-api" disabled autocomplete="off">
+      <div id="github-status" role="status" aria-live="polite"></div>
+    </div>
+    <label for="title">API title</label><input id="title" placeholder="Customer Service API">
+    <div class="two"><div><label for="version">API version</label><input id="version" placeholder="1.0.0" maxlength="100"></div>
+      <div><label for="server">Target server URL</label><input id="server" placeholder="http://localhost:8080"></div></div>
+    <label class="check"><input type="checkbox" id="watch">Automatically scan for changes</label>
+    <label class="check"><input type="checkbox" id="ai" disabled>Draft documentation using configured AI (background)</label>
+    <p class="hint" id="ai-hint">AI is optional; scans run locally by default.</p>
+    <button class="primary" id="scan-button" type="submit">Generate contract</button>
+  </form>
+  <div id="scan-status" role="status" aria-live="polite"></div>
+</section>
+<section class="panel projects-panel">
+  <div class="section-heading"><h3>Saved projects</h3><button type="button" class="secondary small" id="refresh">Refresh</button></div>
+  <div id="projects" class="project-list"><p class="hint">Loading…</p></div>
+  <div class="storage" id="storage"></div>
+</section>
+</div>
+<section class="panel details" id="ai-jobs-panel" hidden>
+  <div class="section-heading wrap"><h3>AI documentation jobs</h3><div class="actions"><button class="secondary small" id="ai-test" type="button" disabled>Test AI connection</button><button class="secondary small" id="ai-jobs-refresh" type="button">Refresh jobs</button></div></div>
+  <p class="hint" id="ai-job-config">Saved contracts remain available while AI generates documentation.</p>
+  <div id="ai-test-status" role="status" aria-live="polite"></div>
+  <div id="ai-jobs-status" role="status" aria-live="polite"></div>
+  <div id="ai-jobs-list"><p class="hint">No jobs yet.</p></div>
+</section>
+<section class="panel details" id="detail" hidden>
+  <div class="section-heading wrap"><div><h3 id="project-title">Project</h3><p class="hint mono" id="project-path"></p><p class="hint" id="project-source"></p></div><div class="actions"><button class="secondary" id="rescan">Rescan</button><button class="secondary" id="ai-enrich" disabled>Enrich with AI</button><button class="secondary" id="toggle-watch">Watch</button></div></div>
+  <div class="summary">
+    <div class="stat"><span>Operations</span><strong id="endpoint-count">—</strong></div>
+    <div class="stat"><span>Revision</span><strong id="revision">—</strong></div>
+    <div class="stat"><span>Breaking changes</span><strong id="breaking">—</strong></div>
+    <div class="stat"><span>Needs review</span><strong id="review">—</strong></div>
+  </div>
+  <div class="toolbar">
+    <div><label for="history">Contract revision</label><select id="history"></select></div>
+    <div class="actions"><a class="secondary" id="openapi" target="_blank" rel="noopener">Open JSON</a><button class="secondary" id="download">Download JSON</button><a class="secondary" id="yaml" download>Download YAML</a><a class="primary" id="swagger" target="_blank" rel="noopener">View Swagger</a></div>
+  </div>
+  <p id="snapshot-meta" class="hint"></p><p id="revision-source" class="hint"></p>
+  <div class="tabs" role="tablist" aria-label="Contract views">
+    <button role="tab" type="button" aria-selected="true" data-tab="operations">Operations</button><button role="tab" type="button" aria-selected="false" data-tab="changes">Changes</button><button role="tab" type="button" aria-selected="false" data-tab="warnings">Warnings</button><button role="tab" type="button" aria-selected="false" data-tab="quality">Validation &amp; baseline</button><button role="tab" type="button" aria-selected="false" data-tab="ai-review">AI review &amp; tests</button>
+  </div>
+  <div id="operations" role="tabpanel" class="tab-panel"></div>
+  <div id="changes" role="tabpanel" class="tab-panel" hidden>
+    <form class="compare" id="compare-form"><label for="from">Compare from</label><select id="from"></select><label for="to">to</label><select id="to"></select><button class="secondary" type="submit">Compare</button></form>
+    <div id="diff-list"></div>
+  </div>
+  <div id="warnings" role="tabpanel" class="tab-panel" hidden></div>
+  <div id="quality" role="tabpanel" class="tab-panel" hidden>
+    <div id="validation-summary" role="status"></div><div id="validation-issues"></div>
+    <hr class="quality-divider">
+    <h3>Compare an existing contract</h3>
+    <p class="hint">Upload an OpenAPI 3.0.x JSON or YAML file (up to 2 MB). Compare it against the selected saved revision. The file is not stored.</p>
+    <form id="baseline-form" class="compare">
+      <input id="baseline-file" type="file" accept=".json,.yaml,.yml" required aria-label="Existing OpenAPI contract">
+      <button class="secondary" type="submit">Compare baseline</button>
+    </form>
+    <div id="baseline-status" role="status" aria-live="polite"></div><div id="baseline-issues"></div><div id="baseline-diff"></div>
+    <hr class="quality-divider">
+    <details id="runtime-panel">
+      <summary>Compare runtime mappings (optional)</summary>
+      <p class="hint">If you already have an authorized Spring Boot Actuator mappings JSON export, compare it with this revision. No connection to the target is made.</p>
+      <form id="runtime-form">
+        <label for="runtime-file">Actuator mappings JSON (max 2 MB)</label><input id="runtime-file" type="file" accept=".json,application/json" required>
+        <label for="runtime-package">Controller package prefix (optional)</label><input id="runtime-package" placeholder="com.example.api">
+        <button class="secondary" type="submit">Compare runtime mappings</button>
+      </form>
+      <div id="runtime-status" role="status" aria-live="polite"></div><div id="runtime-results"></div>
+    </details>
+  </div>
+  <div id="ai-review" role="tabpanel" class="tab-panel" hidden>
+    <p class="hint">Review compatibility risks and generate regression test ideas using the saved revision. AI never modifies the verified contract.</p>
+    <label class="check"><input type="checkbox" id="review-ai" disabled>Include configured generative AI advice</label>
+    <button class="secondary" id="review-generate" type="button">Generate review &amp; test plan</button>
+    <div id="review-status" role="status" aria-live="polite"></div>
+    <div id="review-result"></div>
+  </div>
+  <div id="project-status" role="status" aria-live="polite"></div>
+</section>
+</main>
+<footer>Local and GitHub source scanning · SQL revision history · Optional MongoDB mirror</footer>
+</body>
+</html>

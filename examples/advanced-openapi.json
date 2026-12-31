@@ -1,0 +1,375 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Order API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/orders": {
+            "get": {
+                "operationId": "com_example_order_OrderController_list_get_d940e9e9",
+                "summary": "List",
+                "tags": [
+                    "OrderController"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "x-response-source": "signature default",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Envelope__e1ac49a8b1dc28f1"
+                                },
+                                "example": {
+                                    "data": [
+                                        {
+                                            "id": 1,
+                                            "reference": "example"
+                                        }
+                                    ],
+                                    "warnings": [
+                                        "example"
+                                    ]
+                                },
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "orderOAuth": [
+                            "orders:read"
+                        ]
+                    }
+                ]
+            },
+            "post": {
+                "operationId": "com_example_order_OrderController_create_post_d940e9e9",
+                "summary": "Create",
+                "tags": [
+                    "OrderController"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderRequest"
+                            },
+                            "example": {
+                                "amount": 1,
+                                "customerEmail": "user@example.test",
+                                "reference": "example",
+                                "tags": [
+                                    "example"
+                                ]
+                            },
+                            "x-example-source": "synthetic schema-derived draft"
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Order created",
+                        "x-response-source": "@ApiResponse",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderDto"
+                                },
+                                "example": {
+                                    "id": 1,
+                                    "reference": "example"
+                                },
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request",
+                        "x-response-source": "@ApiResponse"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/orders/health": {
+            "get": {
+                "operationId": "com_example_order_OrderController_health_get_2a02b142",
+                "summary": "Health",
+                "tags": [
+                    "OrderController"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "x-response-source": "signature default",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "example": "example",
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    }
+                },
+                "security": []
+            }
+        },
+        "/api/orders/{id}": {
+            "delete": {
+                "operationId": "com_example_order_OrderController_delete_delete_1851b0cd",
+                "summary": "Delete",
+                "tags": [
+                    "OrderController"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content",
+                        "x-response-source": "return expression"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-security-evidence": [
+                    {
+                        "annotation": "PreAuthorize",
+                        "scope": "method",
+                        "expressions": [
+                            "hasAuthority('orders:delete')"
+                        ]
+                    }
+                ]
+            },
+            "get": {
+                "operationId": "com_example_order_OrderController_find_get_1851b0cd",
+                "summary": "Find an order",
+                "tags": [
+                    "OrderController"
+                ],
+                "x-source-summary": true,
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "x-response-source": "return expression",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Envelope__80b9af6a84273323"
+                                },
+                                "example": {
+                                    "data": {
+                                        "id": 1,
+                                        "reference": "example"
+                                    },
+                                    "warnings": [
+                                        "example"
+                                    ]
+                                },
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "x-response-source": "direct ResponseStatusException"
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "x-response-source": "exception @ResponseStatus"
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "x-response-source": "return expression"
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "x-response-source": "exception handler",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                },
+                                "example": {
+                                    "message": "example"
+                                },
+                                "x-example-source": "synthetic schema-derived draft"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "x-security-evidence": [
+                    {
+                        "annotation": "PreAuthorize",
+                        "scope": "method",
+                        "expressions": [
+                            "hasRole('ORDER_READER')"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Envelope__80b9af6a84273323": {
+                "type": "object",
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/OrderDto"
+                    },
+                    "warnings": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "data"
+                ]
+            },
+            "Envelope__e1ac49a8b1dc28f1": {
+                "type": "object",
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OrderDto"
+                        }
+                    },
+                    "warnings": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "data"
+                ]
+            },
+            "OrderDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "readOnly": true
+                    },
+                    "privateNote": {
+                        "type": "string",
+                        "writeOnly": true
+                    },
+                    "reference": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "reference"
+                ]
+            },
+            "OrderRequest": {
+                "type": "object",
+                "properties": {
+                    "amount": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "customerEmail": {
+                        "type": "string",
+                        "minLength": 1,
+                        "format": "email"
+                    },
+                    "reference": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 30
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "required": [
+                    "customerEmail",
+                    "reference"
+                ]
+            },
+            "Problem": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            },
+            "orderOAuth": {
+                "type": "oauth2",
+                "flows": {
+                    "authorizationCode": {
+                        "scopes": {
+                            "orders:read": "Read orders"
+                        },
+                        "authorizationUrl": "https://example.test/authorize",
+                        "tokenUrl": "https://example.test/token"
+                    }
+                }
+            }
+        }
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8080"
+        }
+    ]
+}

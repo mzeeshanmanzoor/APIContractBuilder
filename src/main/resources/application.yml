@@ -1,0 +1,58 @@
+server:
+  address: 127.0.0.1
+  port: 8090
+spring:
+  application:
+    name: ai-api-contract-builder
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  datasource:
+    url: jdbc:h2:file:./data/contract-builder
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+  jackson:
+    serialization:
+      indent-output: true
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    query-config-enabled: false
+    supported-submit-methods: []
+builder:
+  allowed-root: ${BUILDER_ALLOWED_ROOT:}
+  watch-interval-ms: ${BUILDER_WATCH_INTERVAL_MS:60000}
+  local:
+    browse-enabled: ${BUILDER_LOCAL_BROWSE_ENABLED:true}
+  github:
+    enabled: ${BUILDER_GITHUB_ENABLED:true}
+    token: ${BUILDER_GITHUB_TOKEN:}
+    api-version: ${BUILDER_GITHUB_API_VERSION:2026-03-10}
+    allowed-repositories: ${BUILDER_GITHUB_ALLOWED_REPOSITORIES:}
+    watch-minutes: ${BUILDER_GITHUB_WATCH_MINUTES:5}
+  ai:
+    enabled: true
+    timeout-seconds: 300
+    retries: 1
+    job-timeout-seconds: 1800
+    json-mode: true
+    batch-size: 5
+    max-operations: 100
+    max-examples: 20
+    cache-enabled: true
+    cache-max-entries: 5000
+    cache-ttl-days: 30
+    review-enabled: true
+    examples-enabled: false
+    endpoint: http://localhost:11434/v1/chat/completions
+    model: llama3.2
+    api-key: ""
+  mongo:
+    enabled: ${BUILDER_MONGO_ENABLED:false}
+    uri: ${BUILDER_MONGO_URI:mongodb://localhost:27017}
+    database: ${BUILDER_MONGO_DATABASE:api_contract_builder}
