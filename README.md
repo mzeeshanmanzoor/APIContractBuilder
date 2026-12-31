@@ -1,9 +1,13 @@
 # Generative AI API Contract Builder
 
-**Application version:** 0.7.1  
-**Stack:** Java 21 · Spring Boot 3.5.7 · Spring JDBC · SQL (H2 / PostgreSQL) · MongoDB (optional) · OpenAPI 3.0.3 · Swagger UI · Ollama / OpenAI-compatible AI
+- **Developed By:** Zeeshan Manzoor
+- **Version:** 1.0
+- **GitHub Repository:** [View Source Code](https://github.com/mzeeshanmanzoor/ai-api-contract-builder)
+- **Technology Stack:** Java 21 · Spring Boot 3.5.7 · Spring JDBC · SQL (H2 / PostgreSQL) · MongoDB (optional) · OpenAPI 3.0.3 · Swagger UI · Ollama / OpenAI-compatible AI
+- **Target Outcome:** Greater than 10% improvement in backend documentation efficiency
 
-A local-first developer tool that scans Spring Boot controllers and Java DTOs, automatically generates API contracts, identifies contract changes, and keeps an immutable history of generated Swagger documentation. It supports local project directories and GitHub.com repositories without building or running the target application.
+
+A tool that scans Spring Boot controllers and Java DTOs, automatically generates API contracts, identifies contract changes, and keeps an immutable history of generated Swagger documentation. It supports local project directories and GitHub.com repositories without building or running the target application.
 
 ## Quick start
 
